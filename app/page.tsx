@@ -1,3 +1,5 @@
-﻿import WaitlistPage from "./waitlist/page";
+﻿import { redirect } from "next/navigation";
 
-export default WaitlistPage;
+export default function HomePage() {
+  redirect("/waitlist");
+}

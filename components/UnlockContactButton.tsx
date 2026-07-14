@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-interface Props {
+type UnlockContactButtonProps = {
   propertyId: string;
-  landlordPhone?: string;
-}
+  landlordPhone: string;
+};
 
 export default function UnlockContactButton({
   propertyId,
   landlordPhone,
-}: Props) {
+}: UnlockContactButtonProps) {
   const [phoneVisible, setPhoneVisible] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -127,21 +127,32 @@ export default function UnlockContactButton({
 
   return (
     <div className="mt-6">
-
       {phoneVisible ? (
-        <p className="text-lg font-semibold text-green-400">
-          📞 {landlordPhone}
-        </p>
+        <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-5 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
+            Landlord contact
+          </p>
+
+          <a
+            href={`tel:${landlordPhone}`}
+            className="mt-2 block text-2xl font-bold text-white"
+          >
+            {landlordPhone}
+          </a>
+
+          <p className="mt-2 text-xs text-gray-400">
+            Mention RentNowEasy when contacting the landlord.
+          </p>
+        </div>
       ) : (
         <button
           onClick={unlock}
           disabled={loading}
-          className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-3 rounded-lg transition"
+          className="w-full rounded-2xl bg-blue-600 px-5 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? "Processing..." : "Unlock Landlord Contact"}
         </button>
       )}
-
     </div>
   );
 }
