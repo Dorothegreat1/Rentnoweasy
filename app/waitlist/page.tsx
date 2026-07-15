@@ -10,6 +10,7 @@ import {
 
 import Navbar from "@/components/layout/Navbar";
 import { supabase } from "@/lib/supabase";
+import Footer from "@/components/layout/Footer";
 
 type WaitlistRole = "tenant" | "landlord";
 
@@ -775,7 +776,7 @@ export default function WaitlistPage() {
         </section>
       </main>
 
-      <PrelaunchFooter />
+      <Footer />
     </>
   );
 }
@@ -873,141 +874,6 @@ function formatResponseType(
     default:
       return "Suggestion";
   }
-}
-
-function PrelaunchFooter() {
-  return (
-    <footer className="border-t border-white/10 bg-[#03050d] px-4 pb-8 pt-16 text-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <a
-              href="#top"
-              className="text-2xl font-bold tracking-tight text-white"
-            >
-              Rent<span className="text-blue-500">Now</span>Easy
-            </a>
-
-            <p className="mt-5 max-w-lg text-sm leading-7 text-gray-400">
-              A better way to discover rental homes, understand property costs,
-              and connect directly with landlords in Nigeria.
-            </p>
-
-            <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-200">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-70" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-400" />
-              </span>
-
-              Launching soon
-            </div>
-
-            <div className="mt-7 space-y-2 text-sm text-gray-400">
-              <a
-                href="mailto:hello@rentnoweasy.com"
-                className="block transition hover:text-white"
-              >
-                hello@rentnoweasy.com
-              </a>
-
-              <a
-                href="tel:07032921824"
-                className="block transition hover:text-white"
-              >
-                07032921824
-              </a>
-            </div>
-          </div>
-
-          <div className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">
-                Pre-launch
-              </h3>
-
-              <ul className="mt-5 space-y-3">
-                <li>
-                  <a
-                    href="#top"
-                    className="text-sm text-gray-400 transition hover:text-white"
-                  >
-                    Join the Waitlist
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    href="#launch-feedback"
-                    className="text-sm text-gray-400 transition hover:text-white"
-                  >
-                    Request Your Area
-                  </a>
-                </li>
-
-                <li>
-                  <a
-                    href="#community"
-                    className="text-sm text-gray-400 transition hover:text-white"
-                  >
-                    Community Feedback
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-white">
-                Follow us
-              </h3>
-
-              <ul className="mt-5 space-y-3">
-                <li>
-                  <a
-                    href="https://instagram.com/rentnoweasy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-gray-400 transition hover:text-white"
-                  >
-                    Instagram
-                  </a>
-                </li>
-
-                <li>
-                  <span className="text-sm text-gray-500">
-                    Facebook — coming soon
-                  </span>
-                </li>
-
-                <li>
-                  <span className="text-sm text-gray-500">
-                    X — coming soon
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} RentNowEasy. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <span>Built for Nigeria 🇳🇬</span>
-
-            <a href="/privacy" className="transition hover:text-white">
-              Privacy
-            </a>
-
-            <a href="/terms" className="transition hover:text-white">
-              Terms
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
 }
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-NG", {
